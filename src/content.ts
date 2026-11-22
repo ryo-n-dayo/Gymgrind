@@ -35,7 +35,7 @@ type Content = {
   }
 }
 
-const supportEmail = 'ppajt5zzcf@gmail.com'
+const supportEmail = 'ryo.n.dayo2026@gmail.com'
 export const mailto = (subject: string) => `mailto:${supportEmail}?subject=${encodeURIComponent(subject)}`
 
 export const content: Record<Locale, Content> = {
