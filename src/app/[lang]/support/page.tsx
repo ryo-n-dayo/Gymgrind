@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Footer, Header } from '@/components/site'
-import { content, mailto } from '@/content'
+import { CopyEmail } from '@/components/copy-email'
+import { content, supportEmail } from '@/content'
 import { hasLocale, pageMetadata } from '@/i18n'
 
 function Faq({ heading, children }: { heading: string; children: React.ReactNode }) { return <section className="faq"><h3>{heading}</h3><p>{children}</p></section> }
@@ -16,5 +17,5 @@ export default async function SupportPage({ params }: PageProps<'/[lang]/support
   const { lang } = await params
   if (!hasLocale(lang)) notFound()
   const t = content[lang].support
-  return <><Header locale={lang} path="/support" /><main className="legal-page"><p className="eyebrow">Support</p><h1>{t.heading}</h1><p className="updated">{t.intro}</p><div className="support-card"><h2>{t.contactHeading}</h2><p>{t.contactBody}</p><a className="button" href={mailto(t.mailSubject)}>{t.contactButton}</a></div>{t.faq.map((item) => <Faq key={item.heading} heading={item.heading}>{item.body}</Faq>)}</main><Footer locale={lang} /></>
+  return <><Header locale={lang} path="/support" /><main className="legal-page"><p className="eyebrow">Support</p><h1>{t.heading}</h1><p className="updated">{t.intro}</p><div className="support-card"><h2>{t.contactHeading}</h2><p>{t.contactBody}</p><CopyEmail email={supportEmail} copyLabel={t.copyButton} copiedLabel={t.copiedLabel} /></div>{t.faq.map((item) => <Faq key={item.heading} heading={item.heading}>{item.body}</Faq>)}</main><Footer locale={lang} /></>
 }

@@ -29,14 +29,13 @@ type Content = {
     intro: string
     contactHeading: string
     contactBody: string
-    contactButton: string
-    mailSubject: string
+    copyButton: string
+    copiedLabel: string
     faq: Section[]
   }
 }
 
-const supportEmail = 'ryo.n.dayo2026@gmail.com'
-export const mailto = (subject: string) => `mailto:${supportEmail}?subject=${encodeURIComponent(subject)}`
+export const supportEmail = 'ryo.n.dayo2026@gmail.com'
 
 export const content: Record<Locale, Content> = {
   ja: {
@@ -96,9 +95,9 @@ export const content: Record<Locale, Content> = {
       heading: 'サポート',
       intro: 'Gymgrindについての質問、不具合の報告、ご要望はこちらからお送りください。',
       contactHeading: 'お問い合わせ',
-      contactBody: '状況と再現手順をできる範囲で添えていただけると、よりスムーズに確認できます。',
-      contactButton: 'メールで問い合わせる',
-      mailSubject: 'Gymgrind サポート',
+      contactBody: '下記のアドレスまで、件名に「Gymgrind サポート」と入れてお送りください。状況と再現手順をできる範囲で添えていただけると、よりスムーズに確認できます。',
+      copyButton: 'コピー',
+      copiedLabel: 'コピーしました',
       faq: [
         { heading: 'Gymgrindはどんなアプリですか？', body: 'ワークアウトの記録（種目・重量・回数）を管理できる、iPhone専用のトレーニング記録アプリです。アカウント登録は不要で、通信も一切行いません。' },
         { heading: 'データはどこに保存されますか？', body: '記録はすべてこの端末の中だけに保存されます。開発者を含む外部のサーバーへ送信されることはありません。' },
@@ -174,9 +173,9 @@ export const content: Record<Locale, Content> = {
       heading: 'Support',
       intro: 'Questions, bug reports, and feature requests for Gymgrind.',
       contactHeading: 'Contact us',
-      contactBody: 'Please include what happened and, when possible, the steps to reproduce it.',
-      contactButton: 'Email support',
-      mailSubject: 'Gymgrind Support',
+      contactBody: 'Email the address below with “Gymgrind Support” in the subject. Please include what happened and, when possible, the steps to reproduce it.',
+      copyButton: 'Copy',
+      copiedLabel: 'Copied',
       faq: [
         { heading: 'What is Gymgrind?', body: 'Gymgrind is an iPhone-only workout logging app for tracking exercises, weight, and reps. No account is required, and the app makes no network requests.' },
         { heading: 'Where is my data stored?', body: "All records are stored only on this device. Nothing is sent to any external server, including the developer's." },
